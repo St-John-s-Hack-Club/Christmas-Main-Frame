@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Christmas Control Room{% endblock %}
+{% block content %}
+<main class="screen start-screen">
+  <div class="eyebrow">NORTH POLE • EMERGENCY BROADCAST</div>
+  <div class="snowflake snowflake-one">✳</div>
+  <div class="snowflake snowflake-two">❄</div>
+  <div class="ornament ornament-one"></div>
+  <div class="ornament ornament-two"></div>
+
+  <section class="panel start-panel">
+    <div class="badge">URGENT MESSAGE FROM THE NORTH POLE</div>
+    <div class="hero-icon" aria-hidden="true">🎄</div>
+    <h1>Save <span>Christmas</span></h1>
+    <p class="lead">The Christmas control system has been locked.</p>
+    <p class="intro">Santa needs your help. Crack the four-letter code before the countdown reaches zero and get Christmas back on track.</p>
+    <a class="button button-primary" href="{{ url_for('game') }}">
+      Start the mission <span aria-hidden="true">→</span>
+    </a>
+    <p class="small-note">ONE TEAM. FOUR LETTERS. ONE CHRISTMAS TO SAVE.</p>
+  </section>
+  <footer class="screen-footer">NORTH POLE SECURITY DIVISION <span>✦</span> EST. 1842</footer>
+</main>
+{% endblock %}

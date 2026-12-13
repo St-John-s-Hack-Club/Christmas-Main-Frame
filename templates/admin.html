@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | North Pole{% endblock %}
+
+{% block content %}
+
+<main class="screen admin-screen">
+
+    <header class="topbar">
+        <a href="/" class="wordmark">
+            ✳ NORTH POLE <span>CONTROL</span>
+        </a>
+    </header>
+
+    <section class="admin-wrap">
+
+        <div class="admin-heading">
+            <div class="eyebrow">RESTRICTED ACCESS</div>
+
+            <h1>Game <span>control.</span></h1>
+
+            <p>Manage your Christmas escape game.</p>
+        </div>
+
+        <!-- LIVE STATUS -->
+
+        <section class="admin-card">
+
+            <div class="eyebrow">LIVE GAME STATUS</div>
+
+            <div class="admin-card-head">
+                <h2>Mission overview</h2>
+
+                <span class="state-pill state-{{ game_var['status'] }}">
+                    {{ game_var['status']|upper }}
+                </span>
+            </div>
+
+            <div
+                class="admin-clock"
+                id="admin-countdown"
+                data-status="{{ game_var['status'] }}"
+                data-remaining="{{ game_var['remaining'] }}"
+                data-deadline="{{ game_var['deadline'] or '' }}"
+            >
+                {{ game_var['timer'] }}
+                
+            </div>
+
+
+    </section>
+    <a href="{{ url_for('start')}}">Start game</a>
+    <footer class="screen-footer">
+        NORTH POLE SECURITY DIVISION ✦ ADMINISTRATOR ACCESS ONLY
+    </footer>
+
+</main>
+
+{% endblock %}

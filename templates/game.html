@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Decode the Code • Christmas Control Room{% endblock %}
+{% block content %}
+<main class="screen game-screen">
+  <header class="topbar">
+    <a class="wordmark" href="{{ url_for('index') }}">✳ NORTH POLE <span>CONTROL</span></a>
+    <div class="status"><span class="status-dot"></span> SYSTEM LOCKDOWN</div>
+  </header>
+
+  <section class="game-layout">
+    <div class="game-heading">
+      <div class="eyebrow">MISSION 01 / THE FINAL LOCK</div>
+      <h1>Time is <span>running out.</span></h1>
+      <p>Enter the four-letter combination to restore the Christmas system.</p>
+    </div>
+
+    <section class="timer-card" aria-label="Time remaining">
+      <div class="timer-label"><span class="pulse-dot"></span> TIME UNTIL CHRISTMAS IS LOST</div>
+      <div class="timer-card">
+
+    <div class="timer-label">
+        TIME UNTIL CHRISTMAS IS LOST
+    </div>
+
+    <div
+        class="timer"
+        id="countdown"
+        data-status="{{ game.status }}"
+        data-remaining="{{ game.remaining }}"
+        data-deadline="{{ game.deadline or '' }}"
+    >
+        {{ game.timer }}
+    </div>
+
+</div>
+    </section>
+
+    <section class="panel lock-panel">
+      <div class="lock-icon" aria-hidden="true">🔐</div>
+      <div class="eyebrow">CHRISTMAS MAINFRAME</div>
+      <h2>Enter the secret code</h2>
+      <p class="muted">The combination contains exactly four letters.</p>
+      <p clas="muted">You can find the PowerPoint here: <a href="https://1drv.ms/p/c/c742d120ba3ba70e/IQAZX7q5CsTbT6AgGE2aLKygAfZmvedN5jmzrYua3UpQfdc?e=g3Gj06">PowerPoint link</a></p>
+
+      {% if error %}
+        <div class="alert" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form class="code-form" method="POST" action="{{ url_for('check_code') }}" autocomplete="off">
+        <label class="sr-only" for="combination">Four-letter combination</label>
+        <input id="combination" name="combination" class="code-input"
+               type="text" inputmode="text" maxlength="4" minlength="4"
+               pattern="[A-Za-z]{4}" placeholder="A B C D"
+               aria-describedby="code-hint" required autofocus>
+        <p id="code-hint" class="input-hint">LETTERS ONLY • 4 CHARACTERS</p>
+        <button class="button button-primary submit-button" type="submit">
+          Unlock the system <span aria-hidden="true">→</span>
+        </button>
+      </form>
+    </section>
+
+    <p class="game-footnote">A little Christmas magic might be hidden in plain sight...</p>
+  </section>
+  <footer class="screen-footer">NORTH POLE SECURITY DIVISION <span>✦</span> CONNECTION ENCRYPTED</footer>
+</main>
+{% endblock %}
